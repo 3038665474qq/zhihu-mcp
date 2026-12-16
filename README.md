@@ -1,4 +1,4 @@
-# ZhihuMcp
+# zhihu-mcp
 
 一个本地运行的**知乎 MCP 服务**：用 Playwright 驱动真实登录的 Chrome，既能把本地 Markdown 填进知乎专栏编辑器（只填草稿，不自动发布），也能按 URL 抓取知乎文章/回答的标题、作者、发布时间与正文。
 
@@ -59,6 +59,8 @@
 ├── test_multi.py        # 连续多次调用测试（验证 Playwright 线程绑定）
 ├── requirements.txt
 ├── bundle/              # DSH 可用的 MCP 客户端 bundle
+├── codex/               # OpenAI Codex 配置示例与安装脚本
+├── AGENTS.md            # 给 Codex 等编码代理的项目说明
 └── .profile/            # 运行后生成：Chrome profile 与登录态（已 .gitignore）
 ```
 
@@ -72,7 +74,7 @@
 ## 安装
 
 ```powershell
-git clone https://github.com/3038665474qq/ZhihuMcp.git
+git clone https://github.com/3038665474qq/zhihu-mcp.git
 cd ZhihuMcp
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -140,6 +142,26 @@ python -m venv .venv
 ```
 
 bundle 内的 `cordis.patch.yml` 已配置好 `streamable-http` 连接、120 秒工具超时和最多 50 次重连重试（避免 DSH 比服务先启动时过早放弃）。
+
+### 在 OpenAI Codex 中使用
+
+Codex 支持通过 `url` 连接 Streamable HTTP MCP 服务。先启动 `start-server.cmd`（或 `server.py`），再把下面这段合并进 `~/.codex/config.toml`：
+
+```toml
+[mcp_servers.zhihu]
+url = "http://127.0.0.1:18060/mcp"
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+```
+
+Windows 上也可以直接运行 `codex\install.ps1`（幂等，已存在 `[mcp_servers.zhihu]` 时不会重复写入）。配置后重启 Codex，用 `codex mcp list` 可以看到 `zhihu`。如果你的 Codex 版本要求先开启 RMCP 客户端，在配置里加上：
+
+```toml
+[features]
+rmcp_client = true
+```
+
+Codex 的 MCP 工具会以 `zhihu` 命名空间暴露（如 `zhihu.zhihu_status`、`zhihu.zhihu_fetch`）。`.profile` 中的登录态与 DSH 共用，Codex 不需要单独登录。
 
 ## 测试
 
