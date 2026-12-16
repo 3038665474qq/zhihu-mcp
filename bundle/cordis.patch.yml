@@ -1,0 +1,14 @@
+- insert:
+    - id: zhihu-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: zhihu
+        transport: streamable-http
+        url: http://127.0.0.1:18060/mcp
+        failOnStartupError: false
+        toolCallTimeoutMs: 120000
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 50

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "知乎发布",
+    "description": "把本地 Markdown 转换后填进知乎专栏编辑器，默认停在草稿。",
+    "detail": "docs/DETAIL.md"
+  }
+}

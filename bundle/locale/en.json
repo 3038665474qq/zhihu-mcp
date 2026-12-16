@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Zhihu publishing",
+    "description": "Converts Markdown and fills it into the Zhihu article editor as a draft.",
+    "detail": "docs/DETAIL.md"
+  }
+}
